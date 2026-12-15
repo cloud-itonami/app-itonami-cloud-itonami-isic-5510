@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-5510
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hospitalityaccommodationops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-5510")
+  (:iri-base "https://itonami.cloud/ns/hospitality-accommodation-ops#")
+
+  (class :hospitality-accommodation-ops/GuestStay
+    (:extends [:kotoba/Resource])
+    (:implements [:hospitality-accommodation-ops/DomainGovernedArtifact])
+    (:primary-key :hospitality-accommodation-ops/stayId)
+    (:required [:hospitality-accommodation-ops/stayId :hospitality-accommodation-ops/guestName :hospitality-accommodation-ops/checkInDate :hospitality-accommodation-ops/checkOutDate :hospitality-accommodation-ops/roomNumber :hospitality-accommodation-ops/isConfirmed :hospitality-accommodation-ops/unitId])
+    (:invariant "A GuestStay cannot transition to confirmed state without a valid identity check and completed guest registration form.")
+    (:meaning "Supervises the guest intake workflow from reservation confirmation through check-in, enforcing identity verification and registration compli"))
+
+  (class :hospitality-accommodation-ops/HousekeepingTask
+    (:extends [:kotoba/Resource])
+    (:implements [:hospitality-accommodation-ops/DomainGovernedArtifact])
+    (:primary-key :hospitality-accommodation-ops/taskId)
+    (:required [:hospitality-accommodation-ops/taskId :hospitality-accommodation-ops/roomNumber :hospitality-accommodation-ops/priority :hospitality-accommodation-ops/isCompleted :hospitality-accommodation-ops/assignedStaff :hospitality-accommodation-ops/completedAt :hospitality-accommodation-ops/stayId])
+    (:invariant "No HousekeepingTask may remain open when a subsequent GuestStay check-in is scheduled for the same PropertyUnit.")
+    (:meaning "Coordinates housekeeping task assignment and completion tracking, ensuring rooms are prepared between consecutive stays."))
+
+  (class :hospitality-accommodation-ops/ServiceRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:hospitality-accommodation-ops/DomainGovernedArtifact])
+    (:primary-key :hospitality-accommodation-ops/requestId)
+    (:required [:hospitality-accommodation-ops/requestId :hospitality-accommodation-ops/stayId :hospitality-accommodation-ops/requestType :hospitality-accommodation-ops/requestedAt :hospitality-accommodation-ops/isFulfilled :hospitality-accommodation-ops/costAmount])
+    (:invariant "A PropertyUnit cannot be marked available for booking if its most recent RegulatoryAssessment indicates non-compliance.")
+    (:meaning "Evaluates property operations against jurisdiction-specific accommodation regulations and guest-registration requirements."))
+
+  (class :hospitality-accommodation-ops/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:hospitality-accommodation-ops/DomainGovernedArtifact])
+    (:primary-key :hospitality-accommodation-ops/assessmentId)
+    (:required [:hospitality-accommodation-ops/assessmentId :hospitality-accommodation-ops/jurisdiction :hospitality-accommodation-ops/isCompliant :hospitality-accommodation-ops/assessedAt :hospitality-accommodation-ops/violationCount :hospitality-accommodation-ops/nextReviewDate :hospitality-accommodation-ops/unitId])
+    (:invariant "A CheckoutFolio totalCharges must equal the sum of all associated ServiceRequest costAmounts plus the base room rate multiplied by nights st")
+    (:meaning "Aggregates all charges from a stay including room rate, service requests, and penalties into a single checkout folio."))
+
+  (class :hospitality-accommodation-ops/PropertyUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:hospitality-accommodation-ops/DomainGovernedArtifact])
+    (:primary-key :hospitality-accommodation-ops/unitId)
+    (:required [:hospitality-accommodation-ops/unitId :hospitality-accommodation-ops/unitName :hospitality-accommodation-ops/capacity :hospitality-accommodation-ops/isAvailable :hospitality-accommodation-ops/baseRate :hospitality-accommodation-ops/lastInspectedAt])
+    (:invariant "A PropertyUnit is available only when no overlapping GuestStay exists and no incomplete HousekeepingTask remains for that unit.")
+    (:meaning "Manages real-time availability of PropertyUnits by reconciling active stays, pending housekeeping, and booking requests."))
+
+  (class :hospitality-accommodation-ops/CheckoutFolio
+    (:extends [:kotoba/Resource])
+    (:implements [:hospitality-accommodation-ops/DomainGovernedArtifact])
+    (:primary-key :hospitality-accommodation-ops/folioId)
+    (:required [:hospitality-accommodation-ops/folioId :hospitality-accommodation-ops/stayId :hospitality-accommodation-ops/totalCharges :hospitality-accommodation-ops/totalPaid :hospitality-accommodation-ops/isSettled :hospitality-accommodation-ops/settledAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A financial folio record summarizing all charges and payments for a completed stay."))
+
+  (relation :hospitality-accommodation-ops/stayHasHousekeepingTasks
+    (:from :hospitality-accommodation-ops/GuestStay)
+    (:to :hospitality-accommodation-ops/HousekeepingTask)
+    (:foreign-key :hospitality-accommodation-ops/stayId))
+
+  (relation :hospitality-accommodation-ops/stayHasServiceRequests
+    (:from :hospitality-accommodation-ops/GuestStay)
+    (:to :hospitality-accommodation-ops/ServiceRequest)
+    (:foreign-key :hospitality-accommodation-ops/stayId))
+
+  (relation :hospitality-accommodation-ops/propertyUnitHostsStays
+    (:from :hospitality-accommodation-ops/PropertyUnit)
+    (:to :hospitality-accommodation-ops/GuestStay)
+    (:foreign-key :hospitality-accommodation-ops/unitId))
+
+  (relation :hospitality-accommodation-ops/stayGeneratesFolio
+    (:from :hospitality-accommodation-ops/GuestStay)
+    (:to :hospitality-accommodation-ops/CheckoutFolio)
+    (:foreign-key :hospitality-accommodation-ops/stayId))
+
+  (relation :hospitality-accommodation-ops/propertyUnitSubjectToAssessment
+    (:from :hospitality-accommodation-ops/PropertyUnit)
+    (:to :hospitality-accommodation-ops/RegulatoryAssessment)
+    (:foreign-key :hospitality-accommodation-ops/unitId))
+
+  (action :hospitality-accommodation-ops/confirm-guest-stay
+    (:target :hospitality-accommodation-ops/GuestStay)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a guest stay as confirmed, triggering room assignment and pre-arrival housekeeping scheduling."))
+
+  (action :hospitality-accommodation-ops/complete-housekeeping-task
+    (:target :hospitality-accommodation-ops/HousekeepingTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the completion of a housekeeping task and updates room availability status."))
+
+  (action :hospitality-accommodation-ops/fulfill-service-request
+    (:target :hospitality-accommodation-ops/ServiceRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a guest service request as fulfilled and optionally records any associated cost."))
+
+  (action :hospitality-accommodation-ops/submit-regulatory-assessment
+    (:target :hospitality-accommodation-ops/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a jurisdiction-specific compliance assessment for a property unit."))
+
+  (action :hospitality-accommodation-ops/settle-checkout-folio
+    (:target :hospitality-accommodation-ops/CheckoutFolio)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes and settles the financial folio for a completed guest stay."))
+
+)
