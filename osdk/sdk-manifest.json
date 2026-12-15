@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-551-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic5510",
+  "ontologySha256": "eed0e219908dcc01951f083c81f3a677165b1e4aec4d46def1f259aeada06d30",
+  "ontologyMetadataSha256": "dd7967958b508d4c2536a733b30e0eeec71f67225139795c410a9b8a2d8757bf",
+  "sdkTreeSha256": "02b1fbc98e1c9bbf8e9cc57d05c275172f8d39638a9e6cfb4a2b47bb4c334f69",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b8aa243fc3da51babbe5c83a00051685ee02b3991fa72d8a88f33f1562dae2f4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0b90b97874b33ad2f01def43fa77d5967f8f882c0f6a462de050d53a095a0e36"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3c2e8f38cbf551ce8ced36f6d3f6a4795f8fb4d691e5ccddb8ea4dccbb2e35ce"
+    },
+    {
+      "path": "sdk/ontology/actions/completeHousekeepingTask.ts",
+      "sha256": "69a714ebf597c8ea646f9343704daf57c5da130e3665d148e266ec064d8f7437"
+    },
+    {
+      "path": "sdk/ontology/actions/confirmGuestStay.ts",
+      "sha256": "18c97a60be04d06d73f9260955c0412a35d8f9615bab0ba00b4ef5a865fa24ec"
+    },
+    {
+      "path": "sdk/ontology/actions/fulfillServiceRequest.ts",
+      "sha256": "b9c55e9c1d5cf49f4c5a7e32a1cfe4bdd9877b5de36d4a4795175995c3dba642"
+    },
+    {
+      "path": "sdk/ontology/actions/settleCheckoutFolio.ts",
+      "sha256": "ac9360245f38798fe5a86ce9f4652d14c673a9b5021b3e7ddc10de193eef6167"
+    },
+    {
+      "path": "sdk/ontology/actions/submitRegulatoryAssessment.ts",
+      "sha256": "c140fb18f6398ab2c3cafdbc8a6deba2fef810561aab947364f1f6499238a3e0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a0ba80d17498964e1ee7b87ab838c8d457167c86dbe0ead61b64a494301b2ac7"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cbe0ec68f783c68feed10e6d42047016e7edbe056c881fe30fc20c387d210388"
+    },
+    {
+      "path": "sdk/ontology/objects/CheckoutFolio.ts",
+      "sha256": "8423a5ea5f0a02128ebdd081ff61316c05fd5f48d125cb1e603a48d9db81c919"
+    },
+    {
+      "path": "sdk/ontology/objects/GuestStay.ts",
+      "sha256": "033e70efc0252d1c863be01cf190e59436cc987128e86b6451d9b3c63fb02958"
+    },
+    {
+      "path": "sdk/ontology/objects/HousekeepingTask.ts",
+      "sha256": "1045a1ba3113df69b3b0d3ff41f71d2866bd06e8e92f543717719a3b1f615496"
+    },
+    {
+      "path": "sdk/ontology/objects/PropertyUnit.ts",
+      "sha256": "80ec80e4744ecbc5866f177dc7daec1c828424ca8b67443ddd8a4ecf2f3a1706"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "c4c5e76702bb25ab452c6556686e349978afd558b5954c232c67fd44e96b1e1c"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceRequest.ts",
+      "sha256": "7b143a08c13a6625507e0c7fa1f3613851f7c39d86e5d50e4859c549bd67711a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
