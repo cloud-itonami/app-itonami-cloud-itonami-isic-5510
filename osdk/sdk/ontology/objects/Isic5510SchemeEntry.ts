@@ -1,10 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { HousekeepingTask } from './HousekeepingTask.js';
-import type { ServiceRequest } from './ServiceRequest.js';
-import type { PropertyUnit } from './PropertyUnit.js';
-import type { CheckoutFolio } from './CheckoutFolio.js';
+import type { Isic5510ConceptNode } from './Isic5510ConceptNode.js';
+import type { Isic5510Receipt } from './Isic5510Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,42 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GuestStay {
+export namespace Isic5510SchemeEntry {
   export type PropertyKeys =
-    | 'checkInDate'
-    | 'checkOutDate'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'guestName'
-    | 'isConfirmed'
-    | 'roomNumber'
-    | 'stayId'
-    | 'unitId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly folio: CheckoutFolio.ObjectSet;
-    readonly housekeepingTasks: HousekeepingTask.ObjectSet;
-    readonly propertyUnit: $SingleLinkAccessor<PropertyUnit>;
-    readonly serviceRequests: ServiceRequest.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isic5510ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isic5510Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckInDate'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly checkInDate: $PropType['timestamp'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CheckOutDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checkOutDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,33 +88,33 @@ export namespace GuestStay {
     /**
      *   property status: active
      *
-     *   display name: 'GuestName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly guestName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoomNumber'
+     *   display name: 'RevisionLabel'
      */
-    readonly roomNumber: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StayId'
+     *   display name: 'SchemeCode'
      */
-    readonly stayId: $PropType['string'];
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly unitId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -123,35 +130,35 @@ export namespace GuestStay {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GuestStay, GuestStay.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5510SchemeEntry, Isic5510SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GuestStay.Props = keyof GuestStay.Props,
-  > = $Osdk.Instance<GuestStay, OPTIONS, K>;
+    K extends keyof Isic5510SchemeEntry.Props = keyof Isic5510SchemeEntry.Props,
+  > = $Osdk.Instance<Isic5510SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GuestStay.Props = keyof GuestStay.Props,
+    K extends keyof Isic5510SchemeEntry.Props = keyof Isic5510SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GuestStay extends $ObjectTypeDefinition {
+export interface Isic5510SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GuestStay';
-  primaryKeyApiName: 'stayId';
+  apiName: 'Isic5510SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GuestStay.ObjectSet;
-    props: GuestStay.Props;
-    linksType: GuestStay.Links;
-    strictProps: GuestStay.StrictProps;
-    requiredProps: 'stayId';
-    apiName: 'GuestStay';
-    description: 'A booked stay record for a guest at a small property, tracking intake through checkout.';
-    displayName: 'Guest Stay';
+    objectSet: Isic5510SchemeEntry.ObjectSet;
+    props: Isic5510SchemeEntry.Props;
+    linksType: Isic5510SchemeEntry.Links;
+    strictProps: Isic5510SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isic5510SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISIC-5510).';
+    displayName: 'ISIC-5510 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -159,33 +166,39 @@ export interface GuestStay extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      folio: $ObjectMetadata.Link<CheckoutFolio, true>;
-      housekeepingTasks: $ObjectMetadata.Link<HousekeepingTask, true>;
-      propertyUnit: $ObjectMetadata.Link<PropertyUnit, false>;
-      serviceRequests: $ObjectMetadata.Link<ServiceRequest, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isic5510ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isic5510Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stayId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckInDate'
+       *   display name: 'CanonicalParentScheme'
        */
-      checkInDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CheckOutDate'
+       *   display name: 'CanonicalTargetId'
        */
-      checkOutDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,33 +226,33 @@ export interface GuestStay extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GuestName'
+       *   display name: 'OntologyVerificationState'
        */
-      guestName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'RepositoryAnchorId'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoomNumber'
+       *   display name: 'RevisionLabel'
        */
-      roomNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StayId'
+       *   display name: 'SchemeCode'
        */
-      stayId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitId'
+       *   display name: 'SchemeEntryId'
        */
-      unitId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,21 +266,21 @@ export interface GuestStay extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GuestStay';
+    rid: 'ri.Isic5510SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'stayId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GuestStay = {
+export const Isic5510SchemeEntry = {
   type: 'object',
-  apiName: 'GuestStay',
+  apiName: 'Isic5510SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stayId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GuestStay',
+    rid: 'ri.Isic5510SchemeEntry',
   },
-} satisfies GuestStay & { internalDoNotUseMetadata: { rid: string } } as GuestStay;
+} satisfies Isic5510SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isic5510SchemeEntry;

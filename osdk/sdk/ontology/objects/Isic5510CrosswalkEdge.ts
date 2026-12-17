@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GuestStay } from './GuestStay.js';
-import type { RegulatoryAssessment } from './RegulatoryAssessment.js';
+import type { Isic5510ConceptNode } from './Isic5510ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,45 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PropertyUnit {
+export namespace Isic5510CrosswalkEdge {
   export type PropertyKeys =
-    | 'baseRate'
-    | 'capacity'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAvailable'
-    | 'lastInspectedAt'
-    | 'unitId'
-    | 'unitName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessments: RegulatoryAssessment.ObjectSet;
-    readonly stays: GuestStay.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic5510ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BaseRate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly baseRate: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Capacity'
+     *   display name: 'ConceptNodeId'
      */
-    readonly capacity: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -76,27 +82,33 @@ export namespace PropertyUnit {
     /**
      *   property status: active
      *
-     *   display name: 'IsAvailable'
+     *   display name: 'MappingRelation'
      */
-    readonly isAvailable: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastInspectedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly unitId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly unitName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace PropertyUnit {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PropertyUnit, PropertyUnit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5510CrosswalkEdge, Isic5510CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PropertyUnit.Props = keyof PropertyUnit.Props,
-  > = $Osdk.Instance<PropertyUnit, OPTIONS, K>;
+    K extends keyof Isic5510CrosswalkEdge.Props = keyof Isic5510CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic5510CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PropertyUnit.Props = keyof PropertyUnit.Props,
+    K extends keyof Isic5510CrosswalkEdge.Props = keyof Isic5510CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PropertyUnit extends $ObjectTypeDefinition {
+export interface Isic5510CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PropertyUnit';
-  primaryKeyApiName: 'unitId';
+  apiName: 'Isic5510CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PropertyUnit.ObjectSet;
-    props: PropertyUnit.Props;
-    linksType: PropertyUnit.Links;
-    strictProps: PropertyUnit.StrictProps;
-    requiredProps: 'unitId';
-    apiName: 'PropertyUnit';
-    description: 'A physical room, apartment, or unit within the accommodation property.';
-    displayName: 'Property Unit';
+    objectSet: Isic5510CrosswalkEdge.ObjectSet;
+    props: Isic5510CrosswalkEdge.Props;
+    linksType: Isic5510CrosswalkEdge.Links;
+    strictProps: Isic5510CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic5510CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-5510 concepts to external registries.';
+    displayName: 'ISIC-5510 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,37 +160,42 @@ export interface PropertyUnit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<RegulatoryAssessment, true>;
-      stays: $ObjectMetadata.Link<GuestStay, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic5510ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'unitId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BaseRate'
+       *   display name: 'CanonicalTargetId'
        */
-      baseRate: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Capacity'
+       *   display name: 'ConceptNodeId'
        */
-      capacity: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +217,33 @@ export interface PropertyUnit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAvailable'
+       *   display name: 'MappingRelation'
        */
-      isAvailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastInspectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitId'
+       *   display name: 'RepositoryAnchorId'
        */
-      unitId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitName'
+       *   display name: 'TargetConceptCode'
        */
-      unitName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface PropertyUnit extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.PropertyUnit';
+    rid: 'ri.Isic5510CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'unitId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PropertyUnit = {
+export const Isic5510CrosswalkEdge = {
   type: 'object',
-  apiName: 'PropertyUnit',
+  apiName: 'Isic5510CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'unitId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PropertyUnit',
+    rid: 'ri.Isic5510CrosswalkEdge',
   },
-} satisfies PropertyUnit & { internalDoNotUseMetadata: { rid: string } } as PropertyUnit;
+} satisfies Isic5510CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic5510CrosswalkEdge;

@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GuestStay } from './GuestStay.js';
+import type { Isic5510SchemeEntry } from './Isic5510SchemeEntry.js';
+import type { Isic5510CrosswalkEdge } from './Isic5510CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HousekeepingTask {
+export namespace Isic5510ConceptNode {
   export type PropertyKeys =
-    | 'assignedStaff'
-    | 'completedAt'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompleted'
-    | 'priority'
-    | 'roomNumber'
-    | 'stayId'
-    | 'taskId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly stay: $SingleLinkAccessor<GuestStay>;
+    readonly crosswalkEdges: Isic5510CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic5510SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedStaff'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assignedStaff: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +91,33 @@ export namespace HousekeepingTask {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompleted'
+     *   display name: 'HierarchyDepth'
      */
-    readonly isCompleted: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Priority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly priority: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoomNumber'
+     *   display name: 'ParentConceptCode'
      */
-    readonly roomNumber: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StayId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stayId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TaskId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly taskId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace HousekeepingTask {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HousekeepingTask, HousekeepingTask.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic5510ConceptNode, Isic5510ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HousekeepingTask.Props = keyof HousekeepingTask.Props,
-  > = $Osdk.Instance<HousekeepingTask, OPTIONS, K>;
+    K extends keyof Isic5510ConceptNode.Props = keyof Isic5510ConceptNode.Props,
+  > = $Osdk.Instance<Isic5510ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HousekeepingTask.Props = keyof HousekeepingTask.Props,
+    K extends keyof Isic5510ConceptNode.Props = keyof Isic5510ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HousekeepingTask extends $ObjectTypeDefinition {
+export interface Isic5510ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HousekeepingTask';
-  primaryKeyApiName: 'taskId';
+  apiName: 'Isic5510ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HousekeepingTask.ObjectSet;
-    props: HousekeepingTask.Props;
-    linksType: HousekeepingTask.Links;
-    strictProps: HousekeepingTask.StrictProps;
-    requiredProps: 'taskId';
-    apiName: 'HousekeepingTask';
-    description: 'A cleaning or maintenance task assigned to a room or common area.';
-    displayName: 'Housekeeping Task';
+    objectSet: Isic5510ConceptNode.ObjectSet;
+    props: Isic5510ConceptNode.Props;
+    linksType: Isic5510ConceptNode.Links;
+    strictProps: Isic5510ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic5510ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-5510 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +169,43 @@ export interface HousekeepingTask extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      stay: $ObjectMetadata.Link<GuestStay, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic5510CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic5510SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'taskId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedStaff'
+       *   display name: 'CanonicalLabel'
        */
-      assignedStaff: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +233,33 @@ export interface HousekeepingTask extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompleted'
+       *   display name: 'HierarchyDepth'
        */
-      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Priority'
+       *   display name: 'OntologyVerificationState'
        */
-      priority: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoomNumber'
+       *   display name: 'ParentConceptCode'
        */
-      roomNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StayId'
+       *   display name: 'RepositoryAnchorId'
        */
-      stayId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TaskId'
+       *   display name: 'SchemeEntryId'
        */
-      taskId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface HousekeepingTask extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HousekeepingTask';
+    rid: 'ri.Isic5510ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'taskId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HousekeepingTask = {
+export const Isic5510ConceptNode = {
   type: 'object',
-  apiName: 'HousekeepingTask',
+  apiName: 'Isic5510ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'taskId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HousekeepingTask',
+    rid: 'ri.Isic5510ConceptNode',
   },
-} satisfies HousekeepingTask & { internalDoNotUseMetadata: { rid: string } } as HousekeepingTask;
+} satisfies Isic5510ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic5510ConceptNode;
